@@ -1,0 +1,16 @@
+# Secrets / per-session state
+.Xauthority
+
+# Logs
+*.log
+
+# FlowLauncher runtime state and automatic backups
+FlowLauncher/Settings/History.json
+*.bak
+Settings-20*.json
+
+# zebar dependencies (build/ stays tracked: zpack.json loads ./build/index.html)
+node_modules/
+
+# Files apps create in config dirs (not curated)
+xfce4/help.rc
