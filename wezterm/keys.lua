@@ -1,6 +1,7 @@
 local wezterm = require("wezterm")
 local act = wezterm.action
 local cb = wezterm.action_callback
+local repos = require("repos")
 local sessions = require("sessions")
 local ssh = require("ssh")
 local utils = require("utils")
@@ -93,8 +94,6 @@ end
 function M.setup(config)
 	config.disable_default_key_bindings = true
 	config.keys = {
-		-- workaround to make C-space work in nvim
-		{ mods = "CTRL", key = " ", action = act.SendKey({ key = " ", mods = "CTRL" }) },
 		{ mods = mod_ws, key = "s", action = cb(sessions.save_state) },
 		{ mods = mod_ws, key = "w", action = cb(sessions.select_workspace) },
 		{ mods = mod_ws, key = "q", action = cb(sessions.close_workspace) },
@@ -127,6 +126,7 @@ function M.setup(config)
 		{ mods = mod, key = "P", action = act.PasteFrom("Clipboard") },
 		{ mods = mod, key = "V", action = act.ActivateCopyMode },
 		{ mods = mod, key = "O", action = cb(copy_last_output) },
+		{ mods = mod, key = "o", action = repos.open_action({ max_depth = 2 }) },
 		{ mods = mod, key = "f", action = act.Search("CurrentSelectionOrEmptyString") },
 		{ mods = mod, key = "F", action = act.QuickSelect },
 		{
