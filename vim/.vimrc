@@ -18,7 +18,6 @@ set ruler
 set showcmd
 set laststatus=2
 set scrolloff=8
-set nowrap
 set list
 set listchars=tab:>-,trail:.
 set splitbelow splitright
@@ -63,24 +62,22 @@ nnoremap <silent> <C-l> :nohlsearch<CR><C-l>
 vnoremap < <gv
 vnoremap > >gv
 
-" --- WezTerm integration over SSH (OSC sequences) ---
+" --- Terminal integration over SSH (OSC sequences) ---
 function! s:Emit(seq) abort
-  if empty($SSH_CONNECTION) || !exists('*echoraw')
+  if empty($SSH_CONNECTION)
     return
   endif
-  call echoraw(a:seq)
+  if exists('*echoraw')
+    call echoraw(a:seq)
+  else
+    " older Vims (e.g. 7.4/8.0 on old servers) have no echoraw(): write straight to the terminal
+    try
+      call writefile([a:seq], '/dev/tty', 'b')
+    catch
+      echohl ErrorMsg | echomsg 'gy: cannot write to /dev/tty, clipboard not set' | echohl None
+    endtry
+  endif
 endfunction
-
-function! s:SetIsSshVim(val) abort
-  let l:b64 = a:val ==# 'true' ? 'dHJ1ZQ==' : 'ZmFsc2U='   " base64 of true / false
-  call s:Emit("\<Esc>]1337;SetUserVar=IS_SSH_VIM=" . l:b64 . "\x07")
-endfunction
-
-augroup wezterm_uservar
-  autocmd!
-  autocmd VimEnter,VimResume  * call s:SetIsSshVim('true')
-  autocmd VimLeave,VimSuspend * call s:SetIsSshVim('false')
-augroup END
 
 " Copy text to the local clipboard (OSC 52, write-only)
 function! s:Osc52Send(text) abort
