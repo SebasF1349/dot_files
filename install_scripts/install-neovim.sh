@@ -13,9 +13,7 @@ done
 
 neovim_dir="$HOME/apps/neovim"
 
-if [ ! -d "$HOME/apps" ]; then
-    mkdir "$HOME/apps"
-fi
+mkdir -p "$HOME/apps"
 
 if [ ! -d "$neovim_dir" ]; then
     cd "$HOME/apps" && git clone https://github.com/neovim/neovim

@@ -15,7 +15,7 @@ _link() {
 
 DOT_FILES_DIR="$HOME/dot_files"
 
-sudo mkdir /etc/kanata/
+sudo mkdir -p /etc/kanata/
 
 _link "$DOT_FILES_DIR/kanata/kanata.service" "/lib/systemd/system/kanata.service"
 _link "$DOT_FILES_DIR/kanata/kanata.kbd" "/etc/kanata/kanata.kbd"
