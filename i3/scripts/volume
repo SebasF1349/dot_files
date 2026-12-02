@@ -1,14 +1,15 @@
 #!/bin/bash
 
 case $BLOCK_BUTTON in
-1) pavucontrol ;;
+1) setsid -f pavucontrol >/dev/null 2>&1 ;;
 esac
 
-VOL=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2*100)}')
+RAW=$(wpctl get-volume @DEFAULT_AUDIO_SINK@)
+VOL=$(echo "$RAW" | awk '{print int($2*100)}')
 
 if [[ "$RAW" == *"[MUTED]"* ]]; then
     ICON="󰝟"
-    COLOR="#181825"
+    COLOR="#f38ba8"
 else
     if [ "$VOL" -ge 70 ]; then
         ICON="󰕾"

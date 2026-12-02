@@ -5,40 +5,58 @@ set $up k
 set $right l
 set $term wezterm
 
+# Catppuccin Mocha palette. Must live in this file: i3 expands variables
+# before processing `include`, so vars set in an included file are not
+# visible here.
+set $rosewater #f5e0dc
+set $mauve     #cba6f7
+set $red       #f38ba8
+set $peach     #fab387
+set $blue      #89b4fa
+set $text      #cdd6f4
+set $overlay0  #6c7086
+set $surface1  #45475a
+set $surface0  #313244
+set $base      #1e1e2e
+set $mantle    #181825
+
 font pango: JetBrains Mono 10
 
+# One-shot commands: safe to re-run on every reload
 exec_always --no-startup-id feh --bg-fill ~/dot_files/wallpaper/wallpaper_clean.jpg
-exec_always --no-startup-id xrandr --output ANY --mode 1920x1080
-exec_always --no-startup-id blueman-applet
-
-# Load Xresources on startup
 exec_always --no-startup-id xrdb -merge ~/.Xresources
-
-# Set default cursor image on root window background
 exec_always --no-startup-id xsetroot -cursor_name left_ptr
+exec_always --no-startup-id setxkbmap -layout us -variant altgr-intl -option "" -option lv3:switch
+exec_always --no-startup-id numlockx on
+
+# Daemons: start once (they survive `restart`)
+exec --no-startup-id blueman-applet
+exec --no-startup-id picom -b
+exec --no-startup-id dunst
+exec --no-startup-id autotiling
+exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock -n -c 000000
+exec --no-startup-id caffeine
+exec --no-startup-id greenclip daemon > /dev/null
+
+exec --no-startup-id $term
 
 gaps inner 3
 gaps outer 0
 default_border pixel 0
 
-exec_always --no-startup-id picom -b
-
-exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock -n -c 000000
-exec --no-startup-id caffeine
-
-exec_always --no-startup-id autotiling
-
-exec --no-startup-id $term
-
-exec_always --no-startup-id dunst
-
-exec_always --no-startup-id setxkbmap -layout us -variant altgr-intl -option "lvl3:rctrl"
-exec_always --no-startup-id numlockx on
-
 focus_follows_mouse no
+workspace_auto_back_and_forth yes
+
+#                       border    backgr. text   indicator  child_border
+client.focused          $mauve    $base   $text  $rosewater $mauve
+client.focused_inactive $overlay0 $base   $text  $rosewater $overlay0
+client.unfocused        $overlay0 $base   $text  $rosewater $overlay0
+client.urgent           $peach    $base   $peach $overlay0  $peach
+client.placeholder      $overlay0 $base   $text  $overlay0  $overlay0
+client.background       $base
 
 bindsym $mod+Shift+q kill
-bindsym $mod+Return exec wezterm start --always-new-process
+bindsym $mod+Return exec $term start --always-new-process
 
 bindsym $mod+w exec firefox
 bindsym $mod+e exec thunar
@@ -48,14 +66,25 @@ floating_modifier $mod
 bindsym $mod+Shift+c reload
 bindsym $mod+Shift+r restart
 
-# Exit i3 (MEJORAR)
-bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'Exit i3?' -B 'Yes' 'i3-msg exit'"
+# Power menu
+set $power "[l]ock  [e]xit  [s]uspend  [r]eboot  [p]oweroff  [q]uit"
+mode $power {
+    bindsym l mode default, exec --no-startup-id loginctl lock-session
+    bindsym e mode default, exit
+    bindsym s mode default, exec --no-startup-id systemctl suspend
+    bindsym r mode default, exec --no-startup-id systemctl reboot
+    bindsym p mode default, exec --no-startup-id systemctl poweroff
+    bindsym q mode default
+    bindsym Escape mode default
+    bindsym Return mode default
+}
+bindsym $mod+Shift+e mode $power
+bindsym $mod+Escape exec --no-startup-id loginctl lock-session
 
-bindsym $mod+shift+s exec --no-startup-id flameshot gui
-exec --no-startup-id greenclip daemon > /dev/null
+bindsym $mod+Shift+s exec --no-startup-id flameshot gui
 bindsym $mod+y exec --no-startup-id rofi -modi 'clipboard:greenclip print' -show clipboard -run-command '{cmd}'
 
-bindsym $mod+space exec rofi -show drun -modi "drun#calc" -matching fuzzy -display-drun "app" -kb-mode-next "Tab" -kb-element-next ""
+bindsym $mod+space exec --no-startup-id rofi -show drun -modi "drun#calc" -matching fuzzy -display-drun "app" -kb-mode-next "Tab" -kb-element-next ""
 bindsym $mod+f exec --no-startup-id ~/.config/rofi/scripts/files.sh
 
 bindsym $mod+$left focus left
@@ -83,22 +112,23 @@ bindsym $mod+n workspace next
 bindsym $mod+p workspace prev
 bindsym $mod+Tab workspace back_and_forth
 
-bindsym $mod+Shift+1 move container to workspace number 1; workspace 1
-bindsym $mod+Shift+2 move container to workspace number 2; workspace 2
-bindsym $mod+Shift+3 move container to workspace number 3; workspace 3
-bindsym $mod+Shift+4 move container to workspace number 4; workspace 4
-bindsym $mod+Shift+5 move container to workspace number 5; workspace 5
-bindsym $mod+Shift+6 move container to workspace number 6; workspace 6
-bindsym $mod+Shift+7 move container to workspace number 7; workspace 7
-bindsym $mod+Shift+8 move container to workspace number 8; workspace 8
-bindsym $mod+Shift+9 move container to workspace number 9; workspace 9
-bindsym $mod+Shift+0 move container to workspace number 10; workspace 10
+bindsym $mod+Shift+1 move container to workspace number 1; workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2; workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3; workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4; workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5; workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6; workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7; workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8; workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9; workspace number 9
+bindsym $mod+Shift+0 move container to workspace number 10; workspace number 10
 
 bindsym $mod+s split h
 bindsym $mod+v split v
+bindsym $mod+t layout toggle split
 bindsym $mod+plus fullscreen
 bindsym $mod+Shift+space floating toggle
-bindsym $mod+ctrl+space focus mode_toggle
+bindsym $mod+Ctrl+space focus mode_toggle
 bindsym $mod+a focus parent
 
 bindsym $mod+Shift+minus move scratchpad
@@ -118,19 +148,22 @@ bindsym XF86MonBrightnessUp exec brightnessctl set 5%+
 
 for_window [class="Yad"] floating enable
 
+assign [class="^wezterm-ssh$"] number 10
+
 bar {
     position top
     status_command i3blocks -c ~/.config/i3/i3blocks.conf
 
     colors {
-        background #1e1e2e
-        statusline #cdd6f4
-        separator  #45475a
+        background $base
+        statusline $text
+        separator  $surface1
 
-        #                  border  backgr. text
-        focused_workspace  #cba6f7 #cba6f7 #1e1e2e
-        active_workspace   #89b4fa #313244 #cdd6f4
-        inactive_workspace #313244 #181825 #cdd6f4
-        urgent_workspace   #f38ba8 #f38ba8 #1e1e2e
+        #                  border    backgr.   text
+        focused_workspace  $mauve    $mauve    $base
+        active_workspace   $blue     $surface0 $text
+        inactive_workspace $surface0 $mantle   $text
+        urgent_workspace   $red      $red      $base
+        binding_mode       $peach    $peach    $base
     }
 }
