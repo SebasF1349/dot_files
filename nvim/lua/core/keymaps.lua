@@ -9,8 +9,8 @@ vim.keymap.set({ 'n', 'x' }, 'j', "v:count == 0 ? 'gj' : 'j'", { expr = true })
 vim.keymap.set('x', '<', '<gv', { desc = 'Stay in visual mode after indenting' })
 vim.keymap.set('x', '>', '>gv', { desc = 'Stay in visual mode after indenting' })
 
-vim.keymap.set('n', "'", '`', { desc = "Swap ` with ' because is a better way to jump to marks" })
-vim.keymap.set('n', '`', "'", { desc = "Swap ` with ' because is a better way to jump to marks" })
+vim.keymap.set({ 'n', 'x', 'o' }, "'", '`', { desc = "Swap ` with ' because is a better way to jump to marks" })
+vim.keymap.set({ 'n', 'x', 'o' }, '`', "'", { desc = "Swap ` with ' because is a better way to jump to marks" })
 
 vim.keymap.set('x', '.', ':normal .<CR>', { desc = 'Use . to repeat last change in selection' })
 
@@ -63,10 +63,10 @@ for key, direction in pairs(nav) do
 end
 
 local resize_dir = {
-  h = { key = '<', dir = 'Left', nv_key = '<LT>', inverted = 'l', desc = 'Resize Window [<]Smaller Horizontally' }, -- can't use < with nvim_input
-  l = { key = '>', dir = 'Right', nv_key = '>', inverted = 'h', desc = 'Resize Window [>]Bigger Horizontally' },
-  k = { key = ',', dir = 'Up', nv_key = '-', inverted = 'j', desc = 'Resize Window [<]Smaller Vertically' },
-  j = { key = '.', dir = 'Down', nv_key = '+', inverted = 'k', desc = 'Resize Window [<]Bigger Vertically' },
+  h = { key = '<', dir = 'Left', inverted = 'l', desc = 'Resize Window [<]Smaller Horizontally' },
+  l = { key = '>', dir = 'Right', inverted = 'h', desc = 'Resize Window [>]Bigger Horizontally' },
+  k = { key = ',', dir = 'Up', inverted = 'j', desc = 'Resize Window [<]Smaller Vertically' },
+  j = { key = '.', dir = 'Down', inverted = 'k', desc = 'Resize Window [<]Bigger Vertically' },
 }
 
 ---@param dir 'h' | 'j' | 'k' | 'l'

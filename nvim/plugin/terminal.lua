@@ -30,7 +30,7 @@ vim.o.shell = fn.has('win32') == 1 and 'pwsh' or '/bin/bash'
 
 map('t', '<ESC><ESC>', '<C-\\><C-n>', { desc = 'Escape Terminal Mode' })
 
-map({ 'n', 't' }, '<leader>tb', function()
+map('n', '<leader>tb', function()
   local w1, w2 = terms[1].winid, terms[2].winid
   local target_win = api.nvim_win_is_valid(w1) and w1 or (api.nvim_win_is_valid(w2) and w2 or nil)
 
@@ -87,11 +87,11 @@ local TERMINALS_COUNT = 2
 
 for pos = 1, TERMINALS_COUNT do
   terms[pos] = { bufnr = -1, winid = -1 }
-  map({ 'n', 't' }, '<leader>t' .. pos, function()
+  map('n', '<leader>t' .. pos, function()
     toggle_term(pos)
   end, { desc = 'Toggle [T]erminal [' .. pos .. ']' })
 end
-map({ 'n', 't' }, '<leader>tt', function()
+map('n', '<leader>tt', function()
   toggle_term(1)
 end, { desc = '[T]oggle [T]erminal 1' })
 

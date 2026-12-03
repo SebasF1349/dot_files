@@ -7,7 +7,6 @@ fs.mkdir(sessions_path, { parents = true })
 local function get_session_path()
   local cwd = vim.uv.cwd()
   local session_name = cwd and vim.fs.slug(cwd) or 'home'
-  -- local branch = vim.g.gitsigns_head
   local branch = vim.system({ 'git', 'rev-parse', '--abbrev-ref', 'HEAD' }, { text = true }):wait(500)
   if branch.code == 0 then
     local branch_name = vim.trim(branch.stdout)

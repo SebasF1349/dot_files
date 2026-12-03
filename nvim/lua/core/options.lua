@@ -17,7 +17,6 @@ vim.o.signcolumn = 'yes'
 vim.o.numberwidth = 3
 vim.o.statuscolumn = '%{% v:virtnum == 0 ? v:lnum : "" %}%=%s'
 
-vim.o.fileencoding = 'utf-8'
 vim.o.iskeyword = vim.o.iskeyword .. ',-'
 
 vim.o.undofile = true

@@ -150,7 +150,7 @@ lint.linters.sqlfluff.args = {
 }
 
 local lint_augroup = vim.api.nvim_create_augroup('lint', { clear = true })
-vim.api.nvim_create_autocmd({ 'BufEnter', 'BufWritePost', 'InsertLeave' }, {
+vim.api.nvim_create_autocmd({ 'FileType', 'BufWritePost', 'InsertLeave' }, {
   group = lint_augroup,
   callback = function()
     if vim.o.buftype == '' or vim.o.filetype == 'sql' then
@@ -648,11 +648,13 @@ vim.api.nvim_create_autocmd('FileType', {
     local lang = vim.treesitter.language.get_lang(args.match)
     if lang and vim.treesitter.language.add(lang) then
       vim.treesitter.start(args.buf)
-      vim.api.nvim_buf_call(args.buf, function()
-        vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
-        vim.wo[0][0].foldmethod = 'expr'
-        vim.cmd.normal('zx')
-      end)
+      for _, win in ipairs(vim.fn.win_findbuf(args.buf)) do
+        vim.wo[win][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+        vim.wo[win][0].foldmethod = 'expr'
+        vim.api.nvim_win_call(win, function()
+          vim.cmd.normal('zx')
+        end)
+      end
       if args.match == 'php' then
         vim.bo[args.buf].syntax = 'ON'
       end
