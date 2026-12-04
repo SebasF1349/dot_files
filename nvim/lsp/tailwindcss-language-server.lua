@@ -37,17 +37,11 @@ return {
       },
     },
   },
-  on_new_config = function(new_config)
-    if not new_config.settings then
-      new_config.settings = {}
-    end
-    if not new_config.settings.editor then
-      new_config.settings.editor = {}
-    end
-    if not new_config.settings.editor.tabSize then
-      -- set tab size for hover
-      new_config.settings.editor.tabSize = vim.lsp.util.get_effective_tabstop()
-    end
+  before_init = function(_, config)
+    config.settings = config.settings or {}
+    config.settings.editor = config.settings.editor or {}
+    -- set tab size for hover
+    config.settings.editor.tabSize = config.settings.editor.tabSize or vim.lsp.util.get_effective_tabstop()
   end,
   root_markers = {
     'tailwind.config.js',
@@ -59,6 +53,4 @@ return {
     'postcss.config.mjs',
     'postcss.config.ts',
   },
-  hovers = true,
-  suggestions = true,
 }

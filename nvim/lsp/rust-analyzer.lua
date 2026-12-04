@@ -1,6 +1,6 @@
+---@param bufnr integer
 local function reload_workspace(bufnr)
-  bufnr = vim.validate('bufnr', bufnr, 'number')
-  local clients = vim.lsp.get_clients({ bufnr = bufnr, name = 'rust_analyzer' })
+  local clients = vim.lsp.get_clients({ bufnr = bufnr, name = 'rust-analyzer' })
   for _, client in ipairs(clients) do
     vim.notify('Reloading Cargo Workspace')
     client:request('rust-analyzer/reloadWorkspace', nil, function(err)
@@ -34,7 +34,6 @@ return {
     end, { desc = 'Reload current cargo workspace' })
   end,
   settings = {
-    autoformat = true,
     ['rust-analyzer'] = {
       lens = {
         debug = { enable = true },
@@ -59,7 +58,6 @@ return {
         prefix = 'self',
       },
       cargo = {
-        features = { 'all' }, -- does it do something?
         allFeatures = true,
         buildScripts = {
           enable = true,

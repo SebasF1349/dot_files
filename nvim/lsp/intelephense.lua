@@ -4,7 +4,8 @@ local function getPhpVersion()
   if not root then
     return defaultVersion
   end
-  return require('utils.files').read(root .. '/php_version')
+  local version = vim.trim(vim.fn.readfile(vim.fs.joinpath(root, 'php_version'), '', 1)[1] or '')
+  return version ~= '' and version or defaultVersion
 end
 
 return {
