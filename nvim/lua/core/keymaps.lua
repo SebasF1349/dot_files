@@ -145,44 +145,36 @@ vim.keymap.set('n', '+', zoom_toggle, { desc = 'Toggle Window Zoom' })
 ---@field index? boolean
 ---@field extension? 'md'|'curl'
 
+local HOME = vim.uv.fs_realpath(vim.env.HOME) or vim.env.HOME or ''
+local PUBLIC_NOTES = vim.fs.joinpath(HOME, 'notes')
+local PRIVATE_NOTES = vim.fs.joinpath(HOME, 'work-notes')
+
 ---@param params? notes -- use index or project local
 local function open_notes(params)
   params = params or {}
-  local ext = params.extension or 'md'
-
-  local dir = vim.fs.joinpath(vim.env.HOME, 'notes', 'dev')
+  local cwd = assert(vim.uv.cwd(), 'Cannot determine cwd')
+  local root = vim.fs.root(cwd, '.git') or cwd
+  local real = vim.uv.fs_realpath(root) or root
+  local public = vim.startswith(real, HOME)
+  local dir = not public and PRIVATE_NOTES or params.index and PUBLIC_NOTES or vim.fs.joinpath(PUBLIC_NOTES, 'dev')
+  local file = params.index and 'index.md' or vim.fs.slug(root) .. '.' .. (params.extension or 'md')
+  local path = vim.fs.joinpath(dir, file)
   vim.fs.mkdir(dir, { parents = true })
 
-  local file_name
-  if params.index then
-    file_name = 'index.md'
-  else
-    local res = vim.system({ 'git', 'rev-parse', '--show-toplevel' }, { text = true }):wait()
-    local root = res.code == 0 and vim.trim(res.stdout) or vim.uv.cwd()
-    assert(root, 'Cannot determine cwd')
-    file_name = vim.fs.slug(root) .. '.' .. ext
-  end
-
-  local buf = vim.fn.bufadd(vim.fs.joinpath(dir, file_name))
+  local buf = vim.fn.bufadd(path)
   vim.bo[buf].swapfile = false -- must be set BEFORE the buffer is loaded
   vim.fn.bufload(buf)
   vim.bo[buf].buflisted = true
 
-  local tab = vim.api.nvim_get_current_tabpage()
-  for _, win in ipairs(vim.fn.win_findbuf(buf)) do
-    if vim.api.nvim_win_get_tabpage(win) == tab then
-      vim.api.nvim_buf_call(buf, function()
-        vim.cmd('silent! update')
-      end)
-      vim.api.nvim_win_hide(win)
-      return
-    end
+  local win = vim.fn.bufwinid(buf)
+  if win ~= -1 then
+    vim.api.nvim_win_call(win, function()
+      vim.cmd('silent! update')
+    end)
+    return vim.api.nvim_win_hide(win)
   end
 
-  vim.api.nvim_open_win(buf, true, {
-    split = 'right',
-    width = math.floor(vim.o.columns / 2),
-  })
+  vim.api.nvim_open_win(buf, true, { split = 'right', width = math.floor(vim.o.columns / 2) })
 end
 
 vim.api.nvim_create_autocmd({ 'FocusGained', 'BufEnter' }, {

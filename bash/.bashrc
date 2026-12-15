@@ -190,6 +190,10 @@ esac
 
 [ -f ~/.bashrc_local ] && . ~/.bashrc_local
 
+# notetaking
+n() { echo "- $(date +%F) $*" >> ~/notes/index.md; }
+nsync() { git -C ~/notes pull --rebase && git -C ~/notes add -A && git -C ~/notes commit -qm "notes $(date +%F)"; git -C ~/notes push; }
+
 if [[ $TERM != linux ]] && command -v starship >/dev/null; then
     eval "$(starship init bash)"
 else
