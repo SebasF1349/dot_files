@@ -228,6 +228,10 @@ end
 
 local function handle_db_selection(name)
   local db = state.dbs[name]
+  if not db.db_host and not state.ssh[name] then
+    vim.notify(('DB "%s": no db_host and no ssh entry in secrets'):format(name), vim.log.levels.ERROR)
+    return
+  end
   local tunnel = not db.db_host and state.ssh[name]
 
   if state.schemas[name] and (not tunnel or ssh_module.active_tunnels[name]) then
