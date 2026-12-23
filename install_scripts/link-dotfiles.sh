@@ -28,6 +28,7 @@ declare -A file_links=(
     ["$HOME/.Xresources"]="$DOT_FILES_DIR/.Xresources"
     ["$CONFIG_DIR/greenclip.toml"]="$DOT_FILES_DIR/greenclip.toml"
     ["$CONFIG_DIR/gtk-3.0/settings.ini"]="$DOT_FILES_DIR/gtk-3.0/settings.ini"
+    ["$CONFIG_DIR/gtk-3.0/gtk.css"]="$DOT_FILES_DIR/gtk-3.0/gtk.css"
     ["$HOME/.local/share/applications/nvim.desktop"]="$DOT_FILES_DIR/applications/nvim.desktop"
     ["$HOME/.local/share/applications/scid.desktop"]="$DOT_FILES_DIR/applications/scid.desktop"
     ["$CONFIG_DIR/Thunar/uca.xml"]="$DOT_FILES_DIR/thunar/uca.xml"
@@ -40,7 +41,6 @@ declare -A file_links=(
 # so the repo only changes when you copy them back on purpose (see readme.md)
 declare -A file_copies=(
     ["$CONFIG_DIR/gtk-3.0/bookmarks"]="$DOT_FILES_DIR/gtk-3.0/bookmarks"
-    ["$CONFIG_DIR/gtk-3.0/gtk.css"]="$DOT_FILES_DIR/gtk-3.0/gtk.css"
     ["$CONFIG_DIR/xfce4/xfconf/xfce-perchannel-xml/thunar.xml"]="$DOT_FILES_DIR/xfce4/xfconf/xfce-perchannel-xml/thunar.xml"
 )
 

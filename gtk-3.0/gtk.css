@@ -1,9 +1,9 @@
+@define-color theme_selected_bg_color #89b4fa;
+@define-color theme_unfocused_selected_bg_color #89b4fa;
+
 textview text selection,
-textview text selection:focus,
-textview text:selected,
-textview text:selected:focus,
 treeview.view:selected,
-treeview.view:selected:focus {
+.thunar .standard-view .view:selected {
     background-color: #89b4fa;
     color: #1e1e2e;
 }
