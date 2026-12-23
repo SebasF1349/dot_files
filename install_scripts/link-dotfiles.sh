@@ -40,6 +40,7 @@ declare -A file_links=(
 # so the repo only changes when you copy them back on purpose (see readme.md)
 declare -A file_copies=(
     ["$CONFIG_DIR/gtk-3.0/bookmarks"]="$DOT_FILES_DIR/gtk-3.0/bookmarks"
+    ["$CONFIG_DIR/gtk-3.0/gtk.css"]="$DOT_FILES_DIR/gtk-3.0/gtk.css"
     ["$CONFIG_DIR/xfce4/xfconf/xfce-perchannel-xml/thunar.xml"]="$DOT_FILES_DIR/xfce4/xfconf/xfce-perchannel-xml/thunar.xml"
 )
 
